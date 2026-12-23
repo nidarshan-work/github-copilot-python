@@ -2,17 +2,66 @@
 <html>
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sudoku Game</title>
   <link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
-  <h1>Sudoku Game</h1>
-  <div id="sudoku-board"></div>
-  <div class="controls">
-    <button id="new-game">New Game</button>
-    <button id="check-solution">Check Solution</button>
-    <span id="message"></span>
-  </div>
+  <header class="site-header">
+    <h1>Sudoku Game</h1>
+    <div class="header-tools">
+      <p class="timer" aria-label="Elapsed time">Time <span id="timer">00:00</span></p>
+      <button id="theme-toggle" class="theme-toggle" type="button"
+              aria-label="Switch to dark mode" aria-pressed="false">Use dark mode</button>
+    </div>
+  </header>
+  <main class="game-shell">
+    <div id="sudoku-board" aria-label="Sudoku board"></div>
+    <section class="controls" aria-label="Game controls">
+      <label for="difficulty">Difficulty</label>
+      <select id="difficulty">
+        <option value="easy">Easy</option>
+        <option value="medium" selected>Medium</option>
+        <option value="hard">Hard</option>
+      </select>
+      <button id="new-game" type="button">New Game</button>
+      <button id="hint" type="button">Hint (<span id="hints-used">0</span>)</button>
+      <button id="check-solution" type="button">Check Solution</button>
+      <span id="message" role="status" aria-live="polite"></span>
+    </section>
+    <section class="leaderboard" aria-labelledby="leaderboard-heading">
+      <h2 id="leaderboard-heading">Top 10 Fastest Times</h2>
+      <p id="leaderboard-empty">No times saved yet. Solve a puzzle to set a record.</p>
+      <div class="leaderboard-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Name</th>
+              <th scope="col">Time</th>
+              <th scope="col">Difficulty</th>
+              <th scope="col">Hints</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboard-entries"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <dialog id="completion-dialog" aria-labelledby="completion-heading">
+    <form id="completion-form">
+      <h2 id="completion-heading">Puzzle solved!</h2>
+      <p>Time: <strong id="completion-time"></strong></p>
+      <p>Hints used: <strong id="completion-hints"></strong></p>
+      <label for="player-name">Your name</label>
+      <input id="player-name" name="player-name" type="text" maxlength="24"
+             autocomplete="name" required>
+      <div class="dialog-actions">
+        <button type="submit">Save time</button>
+        <button id="skip-save" class="secondary-button" type="button">Skip</button>
+      </div>
+    </form>
+  </dialog>
   <script src="/static/main.js"></script>
 </body>
 </html>
