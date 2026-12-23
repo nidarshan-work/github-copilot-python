@@ -42,6 +42,25 @@ python app.py
 
 7. Open http://127.0.0.1:5000 in your browser.
 
+## Testing
+
+Run the pytest suite from the `starter` directory with:
+
+```bash
+python -m pytest -q
+```
+
+For verbose test output:
+
+```bash
+python -m pytest -v
+```
+
+## Copilot Suggestion Decision
+
+- **Adjusted:** A Copilot suggestion was to start the timer on the player's first move. The game instead starts the timer when the new puzzle has loaded, so hint use and thinking time are included consistently from the beginning of each game.
+- **Test command:** `python -m pytest -q` (run from the `starter` directory).
+
 ## Project Instructions
 
 Use GitHub Copilot to refactor the code for this game to add more advanced features. The goal is to create a more modern and maintainable codebase and add additional functionality to the final product. You can use any combination of code completion and chat features, like Ask, Edit, or Agent modes.
